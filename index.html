@@ -65,6 +65,17 @@ h1{color:#fff;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;ma
 .news{display:none;background:#fff8e1;color:#3a2a00;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin-bottom:16px}
 .news.on{display:block}.news b{display:block;margin-bottom:4px}.news ul{margin:0 0 8px;padding-left:20px}
 .news button{font:700 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#0b1554;color:#fff;cursor:pointer}
+.phead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 8px}.phead h2{font-weight:800;font-size:clamp(22px,4vw,28px);line-height:1.1;margin:0}.phead .kind{margin:0}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 8px}.pick:not(:has(.pk:not([hidden]))){display:none}
+.pk{display:grid;gap:2px;font-size:13px;font-weight:600;color:var(--soft)}.pk[hidden]{display:none}
+.pk select{font:600 16px Archivo,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;width:100%}
+.stage .cap{min-height:0;font-size:16px;padding:10px 14px;margin-top:8px}
+.stage .ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 4px}.stage .ctrl button{padding:0 6px;min-width:0}
+details#more{background:var(--card);border-radius:14px;padding:4px 14px}
+details#more summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details#more ol li button{color:var(--soft)}details#more ol li.now button{background:var(--bg);color:var(--ink)}
+.opt2{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:14px 0 12px}.lp{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.lp input{width:20px;height:20px;accent-color:var(--orange)}
+@media(max-width:760px){.legend{margin-top:6px}}
 button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 .board{background:#050a33;border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -100,7 +111,8 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
   <div class="news" id="news" role="status"><b>New since your last visit</b><ul id="newsList"></ul><button id="newsOk">Got it</button></div>
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="grid">
-    <div>
+    <div class="stage" id="stage">
+      <div class="phead"><h2 id="pname"></h2><span class="kind" id="pkind"></span></div>
       <div class="board">
         <svg id="court" viewBox="-45 -45 590 525" role="img" aria-label="Half court diagram">
           <defs>
@@ -123,6 +135,17 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
           <circle id="ball" r="10" fill="#ff7a1a" stroke="#5a2406" stroke-width="2"/>
         </svg>
       </div>
+      <div class="pick">
+        <label class="pk" id="pkVar" hidden><span id="pkVarL">Option</span><select id="selVar"></select></label>
+        <label class="pk" id="pkPass" hidden><span>Pass to</span><select id="selPass"></select></label>
+      </div>
+      <div class="cap" id="cap"></div>
+      <div class="ctrl">
+        <button id="bBack">Back</button>
+        <button class="go" id="bPlay">Play</button>
+        <button id="bNext">Next</button>
+        <button id="bRe">Restart</button>
+      </div>
       <div class="legend">
         <span><svg viewBox="0 0 34 14"><line x1="2" y1="7" x2="28" y2="7" stroke="currentColor" stroke-width="3"/><path d="M26 2L33 7L26 12z" fill="currentColor"/></svg>Cut</span>
         <span><svg viewBox="0 0 34 14"><line x1="2" y1="7" x2="30" y2="7" stroke="currentColor" stroke-width="3"/><line x1="30" y1="1" x2="30" y2="13" stroke="currentColor" stroke-width="4"/></svg>Screen</span>
@@ -130,22 +153,16 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
       </div>
     </div>
     <div class="panel">
-      <h2 id="pname"></h2>
-      <p class="kind" id="pkind"></p>
-      <div class="vars" id="vars"></div>
-      <p class="setup" id="psetup"></p>
-      <div class="vars popts" id="popts"></div>
-      <div class="cap" id="cap"></div>
-      <div class="ctrl">
-        <button class="go" id="bPlay">Play</button>
-        <button id="bBack">Back</button>
-        <button id="bNext">Next step</button>
-        <button id="bRe">Restart</button>
-        <select id="speed" aria-label="Speed"><option value="0.55">Slow</option><option value="1" selected>Normal</option></select>
-        <label><input type="checkbox" id="loop">Loop</label>
-      </div>
-      <ol id="steps"></ol>
-      <p class="tip" id="ptip"></p>
+      <details id="more">
+        <summary>Show steps and setup</summary>
+        <p class="setup" id="psetup"></p>
+        <ol id="steps"></ol>
+        <p class="tip" id="ptip"></p>
+        <div class="opt2">
+          <label class="pk"><span>Speed</span><select id="speed"><option value="0.55">Slow</option><option value="1" selected>Normal</option></select></label>
+          <label class="lp"><input type="checkbox" id="loop">Loop the play</label>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -160,12 +177,12 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
 </section>
 <script>
 {
-const BL={name:'Inbound left',ball:1,start:{1:[205,-25],2:[115,185],3:[170,185],4:[330,185],5:[385,185]},steps:[
+const BL={name:'Left side',ball:1,start:{1:[205,-25],2:[115,185],3:[170,185],4:[330,185],5:[385,185]},steps:[
    {t:'On the slap, everyone goes at once. 2 and 5 cut to the short corners while 4, the weak side inside player, runs over and screens for 3.',mv:{2:[[115,185],[108,110],[112,45]],5:[[385,185],[392,110],[388,45]],4:[[330,185],[235,190]]},scr:[4]},
    {t:'3 uses the screen and runs around 4 to the far side of the rim. 4 crashes down to the hoop right after the screen.',mv:{3:[[170,185],[205,232],[265,232],[300,150],[285,88]],4:[[235,190],[215,140],[212,88]]}},
    {opts:[{to:3,n:'3 far side',c:'1 hits 3 on the far side of the rim for the layup.'},{to:4,n:'4 crashing',c:'1 hits 4 crashing to the hoop.'},{to:2,n:'2 short corner',c:'1 hits 2 in the short corner. 2 shoots or looks inside.'},{to:5,n:'5 short corner',c:'1 hits 5 in the short corner. 5 shoots or looks inside.'}]}]};
 const mir=o=>{const m=a=>[500-a[0],a[1]],r=JSON.parse(JSON.stringify(o));for(const id in r.start)r.start[id]=m(r.start[id]);for(const st of r.steps)for(const id in st.mv||{})st.mv[id]=st.mv[id].map(m);return r};
-const BANANA=[BL,Object.assign(mir(BL),{name:'Inbound right'})];
+const BANANA=[BL,Object.assign(mir(BL),{name:'Right side'})];
 const PLAYS=[
  {id:'kb-sideline',name:'KB Sideline',kind:'Sideline inbound, our end',
   setup:'1 inbounds from the sideline. 2, 3, 4 and 5 stand in a vertical stack, shoulder to shoulder, all facing the inbounder. The orange point shows which way each player faces.',face:[518,258],inb:1,inbFace:[250,230],
@@ -186,13 +203,13 @@ const PLAYS=[
    {t:'4 and 5 roll down hard to the hoop for a second look and the rebound.',mv:{4:[[160,140],[195,122]],5:[[340,140],[305,122]]}},
    {opts:[{to:2,n:'2 cutting',c:'1 hits 2 coming off the screen for the layup.'},{to:3,n:'3 cutting',c:'1 hits 3 coming off the screen for the layup.'},{to:4,n:'4 rolling',c:'1 hits 4 rolling to the hoop.'},{to:5,n:'5 rolling',c:'1 hits 5 rolling to the hoop.'}]}
   ]},
- {id:'banana-split',name:'Banana Split',kind:'Under the basket inbound',
-  setup:'1 inbounds from the baseline. Two players at each elbow facing the hoop: 2 and 3 on the inbound side, 4 and 5 on the weak side. Tap a side above to switch which side we inbound from.',
+ {id:'banana-split',name:'Banana Split',kind:'Under the basket inbound',varLabel:'Inbound from',
+  setup:'1 inbounds from the baseline. Two players at each elbow facing the hoop: 2 and 3 on the inbound side, 4 and 5 on the weak side.',
   tip:'Everyone moves on the slap. No waiting.',
   vars:BANANA
  },
- {id:'motion',name:'Motion',kind:'Half court offense',
-  setup:'Five out. 1 at the top, 2 and 3 on the wings, 4 and 5 in the corners. Tap a pass above to see how everyone moves.',
+ {id:'motion',name:'Motion',kind:'Half court offense',varLabel:'Pass',
+  setup:'Five out. 1 at the top, 2 and 3 on the wings, 4 and 5 in the corners.',
   tip:'Pass and cut to the hoop. No pass back? Fill the open spot, and everyone slides over behind you.',
   start:{1:[250,330],2:[80,250],3:[420,250],4:[18,35],5:[482,35]},
   vars:[
@@ -251,14 +268,14 @@ let BASE,VI=0;
 const optStep=()=>P.steps.find(s=>s.opts);
 function applyOpt(i){const st=optStep();if(st){P.optI=i;st.pass=st.opts[i].to;st.t=st.opts[i].c}S=states(P)}
 function listSteps(){$('steps').innerHTML=P.steps.map((s,i)=>'<li><button data-i="'+i+'"><span class="n">'+(i+1)+'</span><span>'+s.t+'</span></button></li>').join('');ui()}
-function renderOpts(){const st=optStep();$('popts').innerHTML=st?'<span class="olab">Pass to:</span>'+st.opts.map((o,i)=>'<button data-o="'+i+'" aria-pressed="'+(i===P.optI)+'">'+o.n+'</button>').join(''):''}
+function renderOpts(){const st=optStep();$('pkPass').hidden=!st;$('selPass').innerHTML=st?st.opts.map((o,i)=>'<option value="'+i+'"'+(i===P.optI?' selected':'')+'>'+o.n+'</option>').join(''):''}
 function load(p,vi){BASE=p;VI=vi||0;if(p.vars){const v=p.vars[VI];p=Object.assign({},p,{ball:v.ball,steps:v.steps,start:v.start||p.start})}playing=false;anim=false;clearTimeout(timer);cancelAnimationFrame(raf);P=p;applyOpt(0);cur=0;$('pname').textContent=p.name;$('pkind').textContent=p.kind;$('psetup').textContent=p.setup;$('ptip').textContent=p.tip;
  listSteps();renderOpts();
- [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.id===p.id));$('vars').innerHTML=BASE.vars?BASE.vars.map((v,i)=>'<button data-v="'+i+'" aria-pressed="'+(i===VI)+'">'+v.name+'</button>').join(''):'';buildPlayers();still()}
+ [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.id===p.id));$('pkVar').hidden=!BASE.vars;$('pkVarL').textContent=BASE.varLabel||'Option';$('selVar').innerHTML=BASE.vars?BASE.vars.map((v,i)=>'<option value="'+i+'"'+(i===VI?' selected':'')+'>'+v.name+'</option>').join(''):'';buildPlayers();still()}
 $('tabs').innerHTML=PLAYS.map(p=>'<button role="tab" data-id="'+p.id+'">'+p.name+'</button>').join('');
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){location.hash=b.dataset.id}load(PLAYS.find(p=>p.id===b.dataset.id))});
-$('popts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();applyOpt(+b.dataset.o);renderOpts();listSteps();cur=P.steps.indexOf(optStep());still();runStep()});
-$('vars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(BASE,+b.dataset.v)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(innerWidth<761)setTimeout(()=>$('tabs').scrollIntoView({behavior:'smooth',block:'start'}),0);try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){location.hash=b.dataset.id}load(PLAYS.find(p=>p.id===b.dataset.id))});
+$('selPass').addEventListener('change',e=>{stop();applyOpt(+e.target.value);renderOpts();listSteps();cur=P.steps.indexOf(optStep());still();runStep()});
+$('selVar').addEventListener('change',e=>load(BASE,+e.target.value));
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();cur=+b.dataset.i;still()});
 bPlay.addEventListener('click',()=>{if(playing){stop();return}if(cur>=P.steps.length){cur=0;still()}playing=true;ui();go()});
 $('bNext').addEventListener('click',()=>{stop();if(cur<P.steps.length)runStep()});
@@ -295,7 +312,8 @@ const UPDATES=[
  {v:2,id:'schedule',t:'Game schedule with times, directions and calendar reminders'},
  {v:3,id:'cereal-box',t:'Cereal Box: cutters now go around the outside of the screens'},
  {v:4,t:'Every inbound play now has Pass to buttons so you can see each option'},
- {v:5,id:'banana-split',t:'Banana Split: everyone now moves at the same time on the slap'}
+ {v:5,id:'banana-split',t:'Banana Split: everyone now moves at the same time on the slap'},
+ {v:6,t:'Cleaner layout: controls and options now sit right under the court'}
 ];
 const LATEST=Math.max(...UPDATES.map(u=>u.v));
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
@@ -312,6 +330,7 @@ $('newsOk').addEventListener('click',()=>{$('news').classList.remove('on');st.se
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)markOpen(b.dataset.id)});
 $('toSched').addEventListener('click',()=>markOpen('schedule'));
 paintNew();
+try{if(matchMedia('(min-width:761px)').matches)$('more').open=true}catch(_){}
 load(pick());
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 }
