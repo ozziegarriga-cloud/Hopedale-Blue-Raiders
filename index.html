@@ -144,8 +144,8 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
 <section class="games" id="schedule" aria-labelledby="gh">
   <h2 id="gh">Game schedule</h2>
   <p class="note">All games are on Sundays.</p>
-  <div class="cal"><a class="c1" id="calAdd" href="games.ics">Add all games to my calendar</a><a class="c2" id="calG" href="#" target="_blank" rel="noopener">Subscribe in Google Calendar</a></div>
-  <p class="calnote">Reminders come the day before and 1 hour before each game. Google Calendar uses your own default reminder settings instead.</p>
+  <div class="cal"><a class="c1" id="calAdd" href="games.ics">Add all games to my calendar</a></div>
+  <p class="calnote">Reminders come the day before and 1 hour before each game.</p>
   <div class="next" id="next"></div>
   <ul class="glist" id="glist"></ul>
 </section>
@@ -292,7 +292,6 @@ if(fresh.length){$('newsList').innerHTML=fresh.map(u=>'<li>'+u.t+'</li>').join('
 $('newsOk').addEventListener('click',()=>{$('news').classList.remove('on');st.set('hb_seen',LATEST)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)markOpen(b.dataset.id)});
 $('toSched').addEventListener('click',()=>markOpen('schedule'));
-{const ics=new URL('games.ics',location.href).href.replace(/^https?:/,'webcal:');$('calG').href='https://calendar.google.com/calendar/r?cid='+encodeURIComponent(ics)}
 paintNew();
 load(pick());
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
