@@ -31,7 +31,7 @@ h1{color:#fff;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;ma
 .tabs button{font:600 16px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 :root[data-theme=dark] .tabs button[aria-selected=true],.dk .tabs button[aria-selected=true]{background:var(--orange);border-color:var(--orange)}
-.vars{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.vars:empty{display:none}.vars button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.vars button[aria-pressed=true]{border-color:var(--orange);background:var(--orange);color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.vars:empty{display:none}.popts{align-items:center}.popts .olab{font-weight:700;margin-right:4px}.vars button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.vars button[aria-pressed=true]{border-color:var(--orange);background:var(--orange);color:#fff}
 .games{max-width:1240px;margin:0 auto;padding:8px max(4vw,14px) 48px}
 .games h2{font-weight:800;font-size:clamp(28px,4vw,36px);line-height:1.1;margin:0 0 4px}
 .games .note{color:var(--soft);margin:0 0 16px;font-size:15px}
@@ -134,6 +134,7 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
       <p class="kind" id="pkind"></p>
       <div class="vars" id="vars"></div>
       <p class="setup" id="psetup"></p>
+      <div class="vars popts" id="popts"></div>
       <div class="cap" id="cap"></div>
       <div class="ctrl">
         <button class="go" id="bPlay">Play</button>
@@ -160,10 +161,9 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
 <script>
 {
 const BL={name:'Inbound left',ball:1,start:{1:[205,-25],2:[115,185],3:[170,185],4:[330,185],5:[385,185]},steps:[
-   {t:'Outside players 2 and 5 cut down to the short corners. That clears the middle for the inside cut.',mv:{2:[[115,185],[108,110],[112,45]],5:[[385,185],[392,110],[388,45]]}},
-   {t:'4, the inside player on the weak side, steps over and screens for 3.',mv:{4:[[330,185],[235,190]]},scr:[4]},
+   {t:'On the slap, everyone goes at once. 2 and 5 cut to the short corners while 4, the weak side inside player, runs over and screens for 3.',mv:{2:[[115,185],[108,110],[112,45]],5:[[385,185],[392,110],[388,45]],4:[[330,185],[235,190]]},scr:[4]},
    {t:'3 uses the screen and runs around 4 to the far side of the rim. 4 crashes down to the hoop right after the screen.',mv:{3:[[170,185],[205,232],[265,232],[300,150],[285,88]],4:[[235,190],[215,140],[212,88]]}},
-   {t:'1 hits 3 on the far side of the rim. Next looks: 4 crashing, or either short corner.',pass:3}]};
+   {opts:[{to:3,n:'3 far side',c:'1 hits 3 on the far side of the rim for the layup.'},{to:4,n:'4 crashing',c:'1 hits 4 crashing to the hoop.'},{to:2,n:'2 short corner',c:'1 hits 2 in the short corner. 2 shoots or looks inside.'},{to:5,n:'5 short corner',c:'1 hits 5 in the short corner. 5 shoots or looks inside.'}]}]};
 const mir=o=>{const m=a=>[500-a[0],a[1]],r=JSON.parse(JSON.stringify(o));for(const id in r.start)r.start[id]=m(r.start[id]);for(const st of r.steps)for(const id in st.mv||{})st.mv[id]=st.mv[id].map(m);return r};
 const BANANA=[BL,Object.assign(mir(BL),{name:'Inbound right'})];
 const PLAYS=[
@@ -174,7 +174,7 @@ const PLAYS=[
   steps:[
    {t:'Outside players 2 and 5 turn and set screens for the inside players, 3 and 4.',mv:{2:[[440,175],[400,190]],5:[[440,340],[405,320]]},scr:[2,5]},
    {t:'3 is closest to the rim and cuts hard to the hoop. 4 sprints back toward half court as the safety.',mv:{3:[[440,230],[432,165],[330,95],[275,82]],4:[[440,285],[446,345],[380,430]]}},
-   {t:'1 hits 3 for the layup. If 3 is covered, throw it back to 4.',pass:3}
+   {opts:[{to:3,n:'3 at the rim',c:'1 hits 3 cutting to the rim for the layup.'},{to:4,n:'4 safety',c:'1 throws back to 4, the safety. Bring it up and run Motion.'},{to:2,n:'2 after screen',c:'1 hits 2 after the screen. 2 looks inside to 3.'},{to:5,n:'5 after screen',c:'1 hits 5 after the screen. 5 looks inside to 3.'}]}
   ]},
  {id:'cereal-box',name:'Cereal Box',kind:'Under the basket inbound',
   setup:'1 inbounds from the baseline. 2 and 3 on the elbows, 4 and 5 on the low blocks. Everyone faces the hoop.',
@@ -182,12 +182,13 @@ const PLAYS=[
   ball:1,start:{1:[205,-25],2:[160,185],3:[340,185],4:[160,85],5:[340,85]},
   steps:[
    {t:'4 and 5 step up and set screens for the elbow players.',mv:{4:[[160,85],[160,140]],5:[[340,85],[340,140]]},scr:[4,5]},
-   {t:'2 and 3 cut off the screens straight to the hoop.',mv:{2:[[160,185],[200,150],[225,72]],3:[[340,185],[300,150],[285,100]]}},
-   {t:'4 and 5 roll down hard to the hoop for a second look and the rebound. 1 passes to the open player.',mv:{4:[[160,140],[175,105]],5:[[340,140],[335,110]]},pass:2}
+   {t:'2 and 3 use the screens and cut around the outside shoulder of 4 and 5 to the hoop.',mv:{2:[[160,185],[118,165],[115,110],[150,72],[195,62]],3:[[340,185],[382,165],[385,110],[350,72],[305,62]]}},
+   {t:'4 and 5 roll down hard to the hoop for a second look and the rebound.',mv:{4:[[160,140],[195,122]],5:[[340,140],[305,122]]}},
+   {opts:[{to:2,n:'2 cutting',c:'1 hits 2 coming off the screen for the layup.'},{to:3,n:'3 cutting',c:'1 hits 3 coming off the screen for the layup.'},{to:4,n:'4 rolling',c:'1 hits 4 rolling to the hoop.'},{to:5,n:'5 rolling',c:'1 hits 5 rolling to the hoop.'}]}
   ]},
  {id:'banana-split',name:'Banana Split',kind:'Under the basket inbound',
   setup:'1 inbounds from the baseline. Two players at each elbow facing the hoop: 2 and 3 on the inbound side, 4 and 5 on the weak side. Tap a side above to switch which side we inbound from.',
-  tip:'Outside players go on the slap. Inside players count one, two, then screen and cut.',
+  tip:'Everyone moves on the slap. No waiting.',
   vars:BANANA
  },
  {id:'motion',name:'Motion',kind:'Half court offense',
@@ -247,11 +248,16 @@ function runStep(done){const st=P.steps[cur];if(!st)return;const sp=+speed.value
 function go(){if(!playing)return;runStep(()=>{if(!playing)return;if(cur<P.steps.length)timer=setTimeout(go,500);else if(loop.checked)timer=setTimeout(()=>{if(!playing)return;cur=0;still();timer=setTimeout(go,600)},1400);else{playing=false;ui()}})}
 function stop(){playing=false;clearTimeout(timer);cancelAnimationFrame(raf);if(anim){anim=false;still()}ui()}
 let BASE,VI=0;
-function load(p,vi){BASE=p;VI=vi||0;if(p.vars){const v=p.vars[VI];p=Object.assign({},p,{ball:v.ball,steps:v.steps,start:v.start||p.start})}playing=false;anim=false;clearTimeout(timer);cancelAnimationFrame(raf);P=p;S=states(p);cur=0;$('pname').textContent=p.name;$('pkind').textContent=p.kind;$('psetup').textContent=p.setup;$('ptip').textContent=p.tip;
- $('steps').innerHTML=p.steps.map((s,i)=>'<li><button data-i="'+i+'"><span class="n">'+(i+1)+'</span><span>'+s.t+'</span></button></li>').join('');
+const optStep=()=>P.steps.find(s=>s.opts);
+function applyOpt(i){const st=optStep();if(st){P.optI=i;st.pass=st.opts[i].to;st.t=st.opts[i].c}S=states(P)}
+function listSteps(){$('steps').innerHTML=P.steps.map((s,i)=>'<li><button data-i="'+i+'"><span class="n">'+(i+1)+'</span><span>'+s.t+'</span></button></li>').join('');ui()}
+function renderOpts(){const st=optStep();$('popts').innerHTML=st?'<span class="olab">Pass to:</span>'+st.opts.map((o,i)=>'<button data-o="'+i+'" aria-pressed="'+(i===P.optI)+'">'+o.n+'</button>').join(''):''}
+function load(p,vi){BASE=p;VI=vi||0;if(p.vars){const v=p.vars[VI];p=Object.assign({},p,{ball:v.ball,steps:v.steps,start:v.start||p.start})}playing=false;anim=false;clearTimeout(timer);cancelAnimationFrame(raf);P=p;applyOpt(0);cur=0;$('pname').textContent=p.name;$('pkind').textContent=p.kind;$('psetup').textContent=p.setup;$('ptip').textContent=p.tip;
+ listSteps();renderOpts();
  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.id===p.id));$('vars').innerHTML=BASE.vars?BASE.vars.map((v,i)=>'<button data-v="'+i+'" aria-pressed="'+(i===VI)+'">'+v.name+'</button>').join(''):'';buildPlayers();still()}
 $('tabs').innerHTML=PLAYS.map(p=>'<button role="tab" data-id="'+p.id+'">'+p.name+'</button>').join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{history.replaceState(null,'','#'+b.dataset.id)}catch(_){location.hash=b.dataset.id}load(PLAYS.find(p=>p.id===b.dataset.id))});
+$('popts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();applyOpt(+b.dataset.o);renderOpts();listSteps();cur=P.steps.indexOf(optStep());still();runStep()});
 $('vars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;load(BASE,+b.dataset.v)});
 $('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();cur=+b.dataset.i;still()});
 bPlay.addEventListener('click',()=>{if(playing){stop();return}if(cur>=P.steps.length){cur=0;still()}playing=true;ui();go()});
@@ -286,7 +292,10 @@ if(ni>=0){const g=GAMES[ni],d=gdate(g[0]);$('next').innerHTML='<span class="lab"
 $('toSched').addEventListener('click',e=>{e.preventDefault();$('schedule').scrollIntoView({behavior:'smooth'})});
 const UPDATES=[
  {v:1,t:'Playbook launched'},
- {v:2,id:'schedule',t:'Game schedule with times, directions and calendar reminders'}
+ {v:2,id:'schedule',t:'Game schedule with times, directions and calendar reminders'},
+ {v:3,id:'cereal-box',t:'Cereal Box: cutters now go around the outside of the screens'},
+ {v:4,t:'Every inbound play now has Pass to buttons so you can see each option'},
+ {v:5,id:'banana-split',t:'Banana Split: everyone now moves at the same time on the slap'}
 ];
 const LATEST=Math.max(...UPDATES.map(u=>u.v));
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
