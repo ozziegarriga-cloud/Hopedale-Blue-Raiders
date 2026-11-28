@@ -42,6 +42,9 @@ h1{color:#fff;font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;ma
 .glist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .glist li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card)}
 .glist li.past{opacity:.5}
+.glist li.hm{background:light-dark(#e4e9fb,#18224f);border-left:8px solid #0b1554}
+.glist li.aw{background:light-dark(#fff3cc,#3a3010);border-left:8px solid var(--gold)}
+:root[data-theme=dark] .glist li.hm,:root[data-theme=dark] .glist li.aw{color:var(--ink)}
 .glist li.up{outline:3px solid var(--gold)}
 .gd{font-weight:800;font-size:20px;line-height:1.05;white-space:nowrap}.gd small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
 .go2{font-weight:700;font-size:17px}.gl{font-size:14px;color:var(--soft)}
@@ -271,7 +274,7 @@ const today=new Date();today.setHours(0,0,0,0);
 const gdate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
 const ni=GAMES.findIndex(g=>gdate(g[0])>=today);
 $('glist').innerHTML=GAMES.map((g,i)=>{const d=gdate(g[0]),cls=ni>=0&&i<ni?'past':i===ni?'up':'';
- return '<li class="'+cls+'"><div class="gd">'+MON[d.getMonth()]+' '+d.getDate()+'<small>'+g[5]+'</small></div><div><div class="go2">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</div><div class="gl">'+g[3]+'</div><a class="dir" href="'+map(g[4])+'" target="_blank" rel="noopener">Directions</a></div><span class="ha '+(g[1]==='H'?'h">Home':'a">Away')+'</span></li>'}).join('');
+ return '<li class="'+cls+' '+(g[1]==='H'?'hm':'aw')+'"><div class="gd">'+MON[d.getMonth()]+' '+d.getDate()+'<small>'+g[5]+'</small></div><div><div class="go2">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</div><div class="gl">'+g[3]+'</div><a class="dir" href="'+map(g[4])+'" target="_blank" rel="noopener">Directions</a></div><span class="ha '+(g[1]==='H'?'h">Home':'a">Away')+'</span></li>'}).join('');
 if(ni>=0){const g=GAMES[ni],d=gdate(g[0]);$('next').innerHTML='<span class="lab">Next game</span><span class="big">'+(g[1]==='A'?'at ':'vs ')+g[2]+'</span><span>Sunday, '+MON[d.getMonth()]+' '+d.getDate()+' at '+g[5]+' · '+(g[1]==='H'?'Home':'Away')+' · '+g[3]+'</span><a href="'+map(g[4])+'" target="_blank" rel="noopener">Get directions</a>'}else $('next').innerHTML='<span class="lab">Season complete</span><span class="big">Great season, Hopedale Blue!</span>';
 $('toSched').addEventListener('click',e=>{e.preventDefault();$('schedule').scrollIntoView({behavior:'smooth'})});
 const UPDATES=[
