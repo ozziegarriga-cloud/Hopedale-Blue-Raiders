@@ -178,7 +178,8 @@ ol li.now .n{background:var(--orange);border-color:var(--orange);color:#fff}
 <script>
 {
 const BL={name:'Left side',ball:1,start:{1:[205,-25],2:[115,185],3:[170,185],4:[330,185],5:[385,185]},steps:[
-   {t:'On the slap, everyone goes at once. 2 and 5 cut to the short corners. 3, the inside player lined up with 1, runs over and sets the pick for 4. 4 comes around the pick to the far side of the rim, and 3 crashes to the hoop.',mv:{2:[[115,185],[108,110],[112,45]],5:[[385,185],[392,110],[388,45]],3:[[170,185,0],[282,188,0.35],[282,188,0.6],[290,92,1]],4:[[330,185,0],[338,215,0.3],[300,245,0.5],[235,238,0.65],[200,160,0.82],[212,88,1]]},scr:[3]},
+   {t:'On the slap, outside players 2 and 5 cut to the short corners. That clears the middle.',mv:{2:[[115,185],[108,110],[112,45]],5:[[385,185],[392,110],[388,45]]}},
+   {t:'3, the inside player lined up with 1, runs over and sets the pick for 4. 4 comes around the pick to the far side of the rim, and 3 crashes to the hoop.',mv:{3:[[170,185,0],[282,188,0.35],[282,188,0.6],[290,92,1]],4:[[330,185,0],[338,215,0.3],[300,245,0.5],[235,238,0.65],[200,160,0.82],[212,88,1]]},scr:[3]},
    {opts:[{to:4,n:'4 far side',c:'1 hits 4 coming off the pick on the far side of the rim.'},{to:3,n:'3 crashing',c:'1 hits 3 crashing to the hoop after the pick.'},{to:2,n:'2 short corner',c:'1 hits 2 in the short corner. 2 shoots or looks inside.'},{to:5,n:'5 short corner',c:'1 hits 5 in the short corner. 5 shoots or looks inside.'}]}]};
 const mir=o=>{const m=a=>[500-a[0],...a.slice(1)],r=JSON.parse(JSON.stringify(o));for(const id in r.start)r.start[id]=m(r.start[id]);for(const st of r.steps)for(const id in st.mv||{})st.mv[id]=st.mv[id].map(m);return r};
 const BANANA=[BL,Object.assign(mir(BL),{name:'Right side'})];
@@ -204,7 +205,7 @@ const PLAYS=[
   ]},
  {id:'banana-split',name:'Banana Split',kind:'Under the basket inbound',varLabel:'Inbound from',
   setup:'1 inbounds from the baseline. Two players at each elbow facing the hoop: 2 and 3 on the inbound side, 4 and 5 on the weak side. 3 is the inside player lined up with 1.',
-  tip:'Everyone moves on the slap. No waiting.',
+  tip:'Outside players go on the slap. Inside players go right after.',
   vars:BANANA
  },
  {id:'motion',name:'Motion',kind:'Half court offense',varLabel:'Pass',
@@ -313,7 +314,8 @@ const UPDATES=[
  {v:4,t:'Every inbound play now has Pass to buttons so you can see each option'},
  {v:5,id:'banana-split',t:'Banana Split: everyone now moves at the same time on the slap'},
  {v:6,t:'Cleaner layout: controls and options now sit right under the court'},
- {v:7,id:'banana-split',t:'Banana Split: 3 now runs over and sets the pick for 4, and everyone moves at once'}
+ {v:7,id:'banana-split',t:'Banana Split: 3 now runs over and sets the pick for 4'},
+ {v:8,id:'banana-split',t:'Banana Split: outside players cut to the short corners first, then the pick'}
 ];
 const LATEST=Math.max(...UPDATES.map(u=>u.v));
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
