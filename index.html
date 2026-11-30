@@ -203,7 +203,7 @@ const PLAYS=[
    {t:'4 and 5 roll down hard to the hoop for a second look and the rebound.',mv:{4:[[160,140],[195,122]],5:[[340,140],[305,122]]}},
    {opts:[{to:2,n:'2 cutting',c:'1 hits 2 coming off the screen for the layup.'},{to:3,n:'3 cutting',c:'1 hits 3 coming off the screen for the layup.'},{to:4,n:'4 rolling',c:'1 hits 4 rolling to the hoop.'},{to:5,n:'5 rolling',c:'1 hits 5 rolling to the hoop.'}]}
   ]},
- {id:'banana-split',name:'Banana Split',kind:'Under the basket inbound',varLabel:'Inbound from',
+ {id:'banana-split',name:'Banana Split',kind:'Under the basket inbound',varLabel:'Inbound from',slow:1.8,
   setup:'1 inbounds from the baseline. Two players at each elbow facing the hoop: 2 and 3 on the inbound side, 4 and 5 on the weak side. 3 is the inside player lined up with 1.',
   tip:'On the slap, 2 and 5 cut to the short corners and 3 sets the screen for 4.',
   vars:BANANA
@@ -260,7 +260,7 @@ function ui(){const n=P.steps.length;$('cap').innerHTML=cur<n?'<b>Step '+(cur+1)
 function still(){const s=S[Math.min(cur,S.length-1)];place(s.pos,s.pos[s.ball]);drawDia(cur);ui()}
 function frame(k,e,M,Pd){const st=P.steps[k],b=S[k],pos={};const mt=M?ease(cl(e/M)):1;for(const id in b.pos)pos[id]=st.mv&&st.mv[id]?along(st.mv[id],mt):b.pos[id];
  let bp=pos[b.ball];if(st.pass){const pt=ease(cl((e-M)/Pd)),r=pos[st.pass];if(pt>0)bp=[bp[0]+(r[0]-bp[0])*pt,bp[1]+(r[1]-bp[1])*pt]}place(pos,bp)}
-function runStep(done){const st=P.steps[cur];if(!st)return;const sp=+speed.value,M=st.mv?1.4/sp:0,Pd=st.pass?.65/sp:0,T=M+Pd,t0=performance.now();cancelAnimationFrame(raf);anim=true;
+function runStep(done){const st=P.steps[cur];if(!st)return;const sp=+speed.value,sl=P.slow||1,M=st.mv?1.4*sl/sp:0,Pd=st.pass?.65*sl/sp:0,T=M+Pd,t0=performance.now();cancelAnimationFrame(raf);anim=true;
  const tick=now=>{const e=(now-t0)/1000;frame(cur,e,M,Pd);if(e<T)raf=requestAnimationFrame(tick);else{anim=false;cur++;still();done&&done()}};raf=requestAnimationFrame(tick)}
 function go(){if(!playing)return;runStep(()=>{if(!playing)return;if(cur<P.steps.length)timer=setTimeout(go,500);else if(loop.checked)timer=setTimeout(()=>{if(!playing)return;cur=0;still();timer=setTimeout(go,600)},1400);else{playing=false;ui()}})}
 function stop(){playing=false;clearTimeout(timer);cancelAnimationFrame(raf);if(anim){anim=false;still()}ui()}
@@ -312,10 +312,7 @@ const UPDATES=[
  {v:2,id:'schedule',t:'Game schedule with times, directions and calendar reminders'},
  {v:3,id:'cereal-box',t:'Cereal Box: cutters now go around the outside of the screens'},
  {v:4,t:'Every inbound play now has Pass to buttons so you can see each option'},
- {v:5,id:'banana-split',t:'Banana Split: everyone now moves at the same time on the slap'},
- {v:6,t:'Cleaner layout: controls and options now sit right under the court'},
- {v:7,id:'banana-split',t:'Banana Split: 3 now runs over and sets the pick for 4'},
- {v:8,id:'banana-split',t:'Banana Split: on the slap, 2 and 5 cut to the short corners and 3 sets the screen'}
+ {v:6,t:'Cleaner layout: controls and options now sit right under the court'}
 ];
 const LATEST=Math.max(...UPDATES.map(u=>u.v));
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
