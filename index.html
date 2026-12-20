@@ -284,8 +284,8 @@ $('bRe').addEventListener('click',()=>{stop();cur=0;still()});
 const pick=()=>PLAYS.find(p=>'#'+p.id===location.hash)||PLAYS[0];
 window.addEventListener('hashchange',()=>load(pick()));
 const GAMES=[
- ['2026-12-06','H','Milton (Gold)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
- ['2026-12-13','A','Weston (Howard)','Weston Middle School, Court 2','Weston Middle School, Weston MA','10:10 AM'],
+ ['2026-12-06','H','Milton (Gold)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM',['W',37,29]],
+ ['2026-12-13','A','Weston (Howard)','Weston Middle School, Court 2','Weston Middle School, Weston MA','10:10 AM',['W',48,13]],
  ['2027-01-03','H','Arlington (Grey)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
  ['2027-01-10','A','Parkway (Blue)','The Roxbury Latin School, Court 2','The Roxbury Latin School, West Roxbury MA','11:40 AM'],
  ['2027-01-17','H','Millis (Canistrari/Hall)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
@@ -312,7 +312,8 @@ const UPDATES=[
  {v:2,id:'schedule',t:'Game schedule with times, directions and calendar reminders'},
  {v:3,id:'cereal-box',t:'Cereal Box: cutters now go around the outside of the screens'},
  {v:4,t:'Every inbound play now has Pass to buttons so you can see each option'},
- {v:6,t:'Cleaner layout: controls and options now sit right under the court'}
+ {v:6,t:'Cleaner layout: controls and options now sit right under the court'},
+ {v:7,id:'schedule',t:'Game scores and our record are on the schedule'}
 ];
 const LATEST=Math.max(...UPDATES.map(u=>u.v));
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
