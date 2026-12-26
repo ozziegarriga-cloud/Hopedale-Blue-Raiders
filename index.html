@@ -287,11 +287,14 @@ const GAMES=[
  ['2026-12-06','H','Milton (Gold)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM',['W',37,29]],
  ['2026-12-13','A','Weston (Howard)','Weston Middle School, Court 2','Weston Middle School, Weston MA','10:10 AM',['W',48,13]],
  ['2027-01-03','H','Canton (Green)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
- ['2027-01-10','A','Easton (Orange)','Gym TBA, Easton','Easton MA','11:40 AM'],
- ['2027-01-10','A','North Attleboro (White)','Gym TBA, North Attleboro','North Attleboro MA','4:00 PM'],
+ ['2027-01-10','A','North Attleboro (White)','North Attleboro Middle School','North Attleboro Middle School, North Attleboro MA','4:00 PM'],
  ['2027-01-17','H','Foxborough (Gold)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
- ['2027-01-24','A','Foxborough (Gold)','Gym TBA, Foxborough','Foxborough MA','10:45 AM'],
- ['2027-01-24','A','Franklin (B)','Gym TBA, Franklin','Franklin MA','2:20 PM']
+ ['2027-01-24','A','Foxborough (Gold)','Ahern Middle School, Gym 2','Ahern Middle School, Foxborough MA','10:45 AM'],
+ ['2027-01-31','A','Reading (Kerman)','Coolidge Middle School','Coolidge Middle School, Reading MA','2:00 PM'],
+ ['2027-02-07','H','Bellingham (Galuza)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','1:00 PM'],
+ ['2027-02-14','H','Easton (Orange)','Hopedale Memorial School','Hopedale Memorial School, Hopedale MA','9:00 AM'],
+ ['2027-02-21','A','Walpole (Blue)','Elm Street School','Elm Street School, Walpole MA','3:30 PM'],
+ ['2027-02-28','A','Attleboro (White)','Brennan Middle School','Brennan Middle School, Attleboro MA','1:00 PM']
 ];
 // Results: add a 7th item to a game when it is played, like ['W',32,20] or ['L',18,24] (our score first)
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -311,7 +314,8 @@ const UPDATES=[
  {v:4,t:'Every inbound play now has Pass to buttons so you can see each option'},
  {v:6,t:'Cleaner layout: controls and options now sit right under the court'},
  {v:7,id:'schedule',t:'Game scores and our record are on the schedule'},
- {v:8,id:'schedule',t:'New schedule: we moved up a division'}
+ {v:8,id:'schedule',t:'New schedule: we moved up a division'},
+ {v:9,id:'schedule',t:'Schedule corrected to match the league site: all games through Feb 28. If you added games to your calendar, delete Jan 10 at Easton and Jan 24 at Franklin, then add them again.'}
 ];
 const LATEST=Math.max(...UPDATES.map(u=>u.v));
 const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}};
